@@ -1,0 +1,306 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "NP-completeness of tiling simply connected regions with three squares"
+  description: >-
+    It is NP-complete to decide whether a finite simply connected region of the square grid can
+    be tiled with a fixed set of three squares, namely the squares of sides 27, 680, and 2126.
+    For every set of at most two squares, the problem is in P; thus, three squares are the
+    least possible number if and only if P ≠ NP. Furthermore, the problem is in NP for every
+    finite set of squares. Here, a tiling partitions the region into translated copies of the
+    squares, where each square may be used any number of times; as a square is unchanged by a
+    rotation, it makes no difference whether rotations are allowed. To the best of our
+    knowledge, no fixed set of squares was previously known to make the problem NP-complete,
+    so that the result for the three squares appears to be new. Its proof reduces from the
+    feasibility of prefix-to-suffix rewriting programs and adapts the construction with stacks
+    of the companion formalization for Wang tiles and rectangles, where that problem on strings
+    is introduced and where the same construction proves NP-completeness for three rectangles.
+    The result for at most two squares is a special case of the theorem of Rémila (2005) on two
+    rectangles; the companion formalization contains an independent, self-contained proof of
+    that theorem, and this formalization only specializes it to squares. For three rectangles,
+    Pak and Yang (2013) conjectured NP-completeness; Yang and Shen were the first to publish a
+    proof of this conjecture, in a stronger form (arXiv:2612.31055), and the companion
+    formalization proved it independently, for other rectangles.
+  authors: ["Robert D. Barish"]
+  responsible_maintainers: ["Robert D. Barish"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q17", "68Q15", "52C20", "05B45", "68Q42", "68V20"]
+
+sources:
+  - title: "Tiling a polygon with two kinds of rectangles"
+    authors: ["Eric Rémila"]
+    id: "doi:10.1007/s00454-005-1173-3"
+    type: "paper"
+    location: "Discrete & Computational Geometry 34(2) (2005), 313-330"
+    relationship: independently-proves
+    note: >-
+      The statement for at most two squares is a special case of the theorem of this article
+      on two rectangles. The companion formalization proves that theorem independently, by a
+      self-contained argument, and this formalization only specializes that proof to squares.
+      The quadratic running time and the connectivity of the set of tilings under local moves
+      stated in the article are neither proved nor refuted.
+    author_endorsement: "not-contacted"
+  - title: "NP-completeness of tiling simply connected regions with five Wang tiles having two colors and with three rectangles"
+    authors: ["Robert D. Barish"]
+    id: "https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity"
+    type: "other"
+    location: "Lean 4 formalization, https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity, commit 51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb (2026)"
+    relationship: background
+    note: >-
+      The companion formalization. Source of the regions and their input words, of the tilings
+      by rectangles, of the prefix-to-suffix rewriting programs with the proof that their
+      feasibility problem is NP-complete, of the swept programs of occurrence tables, of the
+      membership in NP for every finite set of rectangles, of the algorithm for at most two
+      rectangles, and of the construction with stacks for three rectangles, which is adapted
+      to squares here. Used as a pinned dependency.
+    author_endorsement: "participated"
+  - title: "NP-completeness of SAT, 3-SAT and their variants (the Cook–Levin theorem) in Lean 4"
+    authors: ["Robert D. Barish"]
+    id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000013&version=2"
+    type: "other"
+    location: "Palomar, PALOMAR-2026-10-02-000013 v2 (2026)"
+    relationship: background
+    note: >-
+      Source of the machine model, the complexity classes, the reduction of every language in
+      NP to formulas given by an occurrence table, and the tools that compile loop programs and
+      bounded checks to polynomial-time machines. Used as a pinned dependency.
+    author_endorsement: "participated"
+  - title: "Tiling simply connected regions with rectangles"
+    authors: ["Igor Pak", "Jed Yang"]
+    id: "doi:10.1016/j.jcta.2013.06.008"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 120(7) (2013), 1804-1816"
+    relationship: background
+    note: "NP-completeness for a fixed set of at most 10^6 rectangles, and the conjecture that three rectangles suffice."
+    author_endorsement: "not-contacted"
+  - title: "Computational Complexity and Decidability of Tileability"
+    authors: ["Jed Yang"]
+    type: "other"
+    location: "PhD thesis, University of California, Los Angeles (2013)"
+    relationship: background
+    note: "Lowers the number of rectangles to 117."
+    author_endorsement: "not-contacted"
+  - title: "NP-completeness of tiling finite simply connected regions with a fixed set of Wang tiles"
+    authors: ["Chao Yang", "Zhujun Zhang"]
+    id: "arXiv:2405.01017"
+    type: "paper"
+    location: "arXiv preprint (2024)"
+    relationship: background
+    note: "Lowers the number of rectangles to 111."
+    author_endorsement: "not-contacted"
+  - title: "NP-completeness of Tiling Simply Connected Regions with Three Rectangles"
+    authors: ["Chao Yang", "Jian Shen"]
+    id: "arXiv:2612.31055"
+    type: "paper"
+    location: "arXiv preprint (December 2026)"
+    relationship: background
+    note: >-
+      The first published proof of the conjecture of Pak and Yang, for the rectangles 26 × 1,
+      30 × 1, and 7 × 2, and even for row-convex regions, by a direct reduction from 3-SAT. The
+      proof for three rectangles in the companion formalization, for other rectangles, was
+      developed independently and concurrently; it does not use this preprint and makes no
+      claim of priority over it. No statement of this formalization concerns three rectangles.
+    author_endorsement: "not-contacted"
+  - title: "Tiling a polygon with rectangles"
+    authors: ["Claire Kenyon", "Richard Kenyon"]
+    id: "doi:10.1109/SFCS.1992.267790"
+    type: "paper"
+    location: "Proceedings of the 33rd Annual Symposium on Foundations of Computer Science (1992), 610-619"
+    relationship: background
+    note: "Two bars on regions without holes; tiling groups as an algorithmic tool."
+    author_endorsement: "not-contacted"
+  - title: "Tiling with polyominoes and combinatorial group theory"
+    authors: ["John H. Conway", "Jeffrey C. Lagarias"]
+    id: "doi:10.1016/0097-3165(90)90057-4"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 53(2) (1990), 183-208"
+    relationship: background
+    note: "Tiling groups."
+    author_endorsement: "n/a"
+  - title: "Conway's tiling groups"
+    authors: ["William P. Thurston"]
+    id: "doi:10.2307/2324578"
+    type: "paper"
+    location: "The American Mathematical Monthly 97(8) (1990), 757-773"
+    relationship: background
+    note: "Tiling groups and heights."
+    author_endorsement: "n/a"
+  - title: "Tiling figures of the plane with two bars"
+    authors: ["Danièle Beauquier", "Maurice Nivat", "Eric Rémila", "Mike Robson"]
+    id: "doi:10.1016/0925-7721(94)00015-N"
+    type: "paper"
+    location: "Computational Geometry 5(1) (1995), 1-25"
+    relationship: background
+    note: "With holes, two bars already give an NP-complete problem."
+    author_endorsement: "not-contacted"
+  - title: "Formal reductions of the general combinatorial decision problem"
+    authors: ["Emil L. Post"]
+    id: "doi:10.2307/2371809"
+    type: "paper"
+    location: "American Journal of Mathematics 65(2) (1943), 197-215"
+    relationship: background
+    note: "Rules that remove a prefix and append a suffix, the shape of the steps of a rewriting program."
+    author_endorsement: "n/a"
+  - title: "The hardness of solving simple word equations"
+    authors: ["Joel D. Day", "Florin Manea", "Dirk Nowotka"]
+    type: "paper"
+    location: "MFCS 2017"
+    relationship: background
+    note: "Rewriting with programmed rules, a problem similar to the feasibility of rewriting programs; mentioned for comparison only."
+    author_endorsement: "not-contacted"
+  - title: "Random instances of bounded string rewriting are hard"
+    authors: ["Jie Wang"]
+    type: "paper"
+    location: "Journal of Computing and Information 1 (1995)"
+    relationship: background
+    note: "Bounded string rewriting, a problem similar to the feasibility of rewriting programs; mentioned for comparison only."
+    author_endorsement: "not-contacted"
+  - title: "Computers and Intractability: A Guide to the Theory of NP-Completeness"
+    authors: ["Michael R. Garey", "David S. Johnson"]
+    type: "book"
+    location: "W. H. Freeman (1979)"
+    relationship: background
+    note: "Reference for NP-completeness, satisfiability, and bounded Post correspondence."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity"
+    relationship: builds-on
+    note: >-
+      The companion formalization for five Wang tiles and three rectangles, at commit
+      51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb of
+      https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity.
+      The statement file repeats its definitions of regions, input words, and tilings by
+      rectangles; the proofs use its rewriting programs and swept programs, its theorem on
+      membership in NP for rectangles, its theorem on at most two rectangles, its lemmas on
+      least possible numbers, and its tools for the emitter of the word of a region.
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000013&version=2"
+    relationship: builds-on
+    note: >-
+      The Lean 4 proof of the Cook–Levin theorem, at commit
+      5b2a587059094d045be8e4f718a93ad89fa06005 of
+      https://github.com/RBarish-UTokyo/NPCompleteness-Lean4. The statement file repeats its
+      definitions of machines and complexity classes; the proofs use its formula emitters, its
+      check language and its theorems on polynomial-time machines.
+
+status:
+  scope: >-
+    The results concern binary input words. A region is a nonempty finite set of cells of the
+    square grid such that the set and its complement are connected. A word describes a set of
+    cells by a bitmap: the cell (x, y) with x, y ≥ 1 belongs to the set if the bit at position
+    2((x + y)² + x) is 1; the bits at the odd positions are not used. A set of squares is
+    given by a list of sides, where the square of side s is the rectangle of width s and
+    height s. A word belongs to the tiling language of a list of sides exactly if its set of
+    cells is a region and this region is the union of pairwise disjoint translated copies of
+    the squares, each used any number of times; no frame or other marking is required of a word, and a word whose set of
+    cells is not a region belongs to no tiling language. The number three is least possible
+    in the following sense: some list of three distinct positive sides gives an NP-complete
+    tiling language, and every list of fewer sides gives a tiling language that is in P and
+    not NP-complete; this holds if and only if not every language in NP is in P. The classes
+    P and NP (by polynomial-time verifiers with polynomially bounded certificates) and
+    NP-completeness (by polynomial-time many-one reductions) are those of the author's Lean 4
+    proof of the Cook–Levin theorem, for deterministic Turing machines with one two-way
+    infinite tape over a four-symbol alphabet; the statement file repeats these definitions
+    word for word. All four statements of SquareTilingChallenge.lean are proved
+    (SquareTilingSolution.lean imports the proofs), using only the axioms propext, Quot.sound,
+    and Classical.choice. The results do not cover counting tilings, regions with holes,
+    regions given by the corners of their boundary, or sets of three squares other than the
+    squares of sides 27, 680, and 2126; nothing is claimed about whether these three squares
+    are the smallest possible.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Tiling.threeSquares_np_complete"
+      file: "SquareTiling/Final.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.squareTiling_inNP"
+      file: "SquareTiling/Least.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.squareTiling_inP_of_length_le_two"
+      file: "SquareTiling/Least.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.leastSquares"
+      file: "SquareTiling/Least.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude Fable 5.2"
+      tool_setup: >-
+        Lean 4 built with lake, with the companion formalization and the Cook–Levin development
+        as pinned dependencies; Comparator with the Lean kernel and NanoDa, and the kernel
+        con-ron on the export of the solution that Comparator checks.
+  notes: >-
+    AI assistance is acknowledged. The reduction from prefix-to-suffix rewriting programs and
+    the construction with stacks are those of the companion formalization by the same author,
+    Robert D. Barish, who directed this project. The adaptation of the construction to squares,
+    including the choice of the three squares, was carried out in collaboration with Claude
+    Fable 5.2 (Anthropic). The Lean formalization was written with the assistance of Claude
+    Fable 5.2 under the direction of the author, and every proof in it is checked by the Lean
+    kernel. Its machine model and its Cook–Levin theorem come from the author's earlier
+    formalization. The documentation, including the README, its pictures, and the video, was
+    prepared with the assistance of Claude Fable 5.2 at the request of the author.
+
+fidelity:
+  divergences: >-
+    The hardness proof starts from an arbitrary language in NP, through the occurrence table of
+    the tableau formula of its verifier, rather than from 3-SAT; the program of a 3-SAT formula
+    is verified separately in the companion formalization and is not used by the compared
+    theorems. The rewriting program of an occurrence table is a swept program, in which every
+    addressed step follows one full turn of rotations of the string. Squares are rectangles
+    whose width equals their height, and the list of the three squares has the order 27, 2126,
+    680. A tiling is a list of placed rectangles, and a square of side zero covers no cell. A
+    list of sides may repeat a side; the statements for every list of at most two sides and
+    for every list of fewer than three sides include such lists and the empty list. The
+    certificates of the verifier are cell-by-cell descriptions of a region and of a tiling.
+    The accompanying video follows the reduction from 3-SAT and draws the stacks of squares
+    schematically, not in their true proportions.
+
+review:
+  status: "unchecked"
+  notes: >-
+    Machine checks: the Lean kernel checks every proof; Comparator, with the Lean kernel and
+    with NanoDa, accepts the solution against the statement file SquareTilingChallenge.lean,
+    whose four theorems are proved with exactly the same statements; the kernel con-ron accepts
+    the export of the solution that Comparator checks (23,933 declarations); the proofs use no
+    axioms other than propext, Classical.choice and Quot.sound, and no sorry, native_decide,
+    implemented_by or custom axiom occurs in the development. The definitions in the statement
+    file are those of the library, of the companion formalization and of the pinned Cook–Levin
+    development, word for word. The Lean development and its documentation were written with AI
+    assistance under the direction of the author; no human review of the formal statements is
+    recorded here.
+
+alignment:
+  namespace: "Tiling"
+  statements:
+    - source: "result of this formalization, which appears to be new: the tiling problem on regions for the three squares of sides 27, 680, and 2126 is NP-complete"
+      lean: "Tiling.threeSquares_np_complete"
+      module: "SquareTiling.Final"
+      status: "proved"
+      note: "NPComplete (RectTiling threeSquares), where threeSquares = [(27, 27), (2126, 2126), (680, 680)] lists the three squares as rectangles (width, height)."
+    - source: "for every finite set of squares the tiling problem on regions is in NP; a special case of the statement for rectangles of the companion formalization"
+      lean: "Tiling.squareTiling_inNP"
+      module: "SquareTiling.Least"
+      status: "proved"
+      note: "InNP (RectTiling (squares sides)) for every list of sides, where squares sides lists the rectangle (s, s) for every side s; includes the decision whether the word describes a region."
+    - source: "special case of the theorem of Rémila (2005) on two rectangles: at most two squares give a problem in P; specialized from the independent, self-contained proof of that theorem in the companion formalization"
+      lean: "Tiling.squareTiling_inP_of_length_le_two"
+      module: "SquareTiling.Least"
+      status: "proved"
+      note: "InP (RectTiling (squares sides)) for every list of at most two sides; the list may be empty, may repeat a side, and may contain the side 0."
+    - source: "three squares are the least possible number if and only if P ≠ NP; a consequence of the other three results"
+      lean: "Tiling.leastSquares"
+      module: "SquareTiling.Least"
+      status: "proved"
+      note: "¬ PEqualsNP ↔ LeastSquares 3, where PEqualsNP says that every language in NP is in P, and LeastSquares k says that some list of k distinct positive sides gives an NP-complete problem and that every list of fewer than k sides gives a problem that is in P and not NP-complete."

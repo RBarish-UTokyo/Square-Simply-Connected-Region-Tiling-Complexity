@@ -1,0 +1,17 @@
+{
+  "challenge_module": "SquareTilingChallenge",
+  "solution_module": "SquareTilingSolution",
+  "theorem_names": [
+    "Tiling.threeSquares_np_complete",
+    "Tiling.squareTiling_inNP",
+    "Tiling.squareTiling_inP_of_length_le_two",
+    "Tiling.leastSquares"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

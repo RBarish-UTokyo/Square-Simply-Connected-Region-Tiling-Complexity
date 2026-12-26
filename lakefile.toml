@@ -1,0 +1,22 @@
+name = "squaretiling"
+version = "0.1.0"
+defaultTargets = ["SquareTiling", "SquareTilingSolution"]
+
+[[require]]
+name = "tiling"
+git = "https://github.com/RBarish-UTokyo/Wang-Rectangle-Simply-Connected-Region-Tiling-Complexity.git"
+rev = "51f09fd8df783bfd1afd2a43a8fe0cf8db8535eb"
+
+[[require]]
+name = "np-completeness"
+git = "https://github.com/RBarish-UTokyo/NPCompleteness-Lean4.git"
+rev = "5b2a587059094d045be8e4f718a93ad89fa06005"
+
+[[lean_lib]]
+name = "SquareTiling"
+
+[[lean_lib]]
+name = "SquareTilingChallenge"
+
+[[lean_lib]]
+name = "SquareTilingSolution"
